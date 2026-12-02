@@ -1,0 +1,14 @@
+<ion-card class="detalhe">
+  <div class="capa">
+    <img [src]="livro.capa" [alt]="'Capa do livro ' + livro.titulo" />
+  </div>
+
+  <ion-card-header>
+    <ion-card-subtitle>Livro {{ livro.numero }} da série</ion-card-subtitle>
+    <ion-card-title>{{ livro.titulo }}</ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+    <p>Ano de publicação: <strong>{{ livro.ano ?? 'não informado' }}</strong></p>
+  </ion-card-content>
+</ion-card>

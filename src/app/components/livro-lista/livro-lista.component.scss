@@ -1,0 +1,14 @@
+ion-list {
+  margin-top: 16px;
+  border-radius: 12px;
+}
+
+ion-label h2 {
+  white-space: normal;
+  font-weight: 600;
+}
+
+ion-item.selecionado {
+  --background: rgba(var(--ion-color-tertiary-rgb), 0.15);
+  --border-color: var(--ion-color-tertiary);
+}
