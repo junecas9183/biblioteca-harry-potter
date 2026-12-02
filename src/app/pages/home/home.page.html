@@ -1,0 +1,42 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="tertiary">
+    <ion-title>Biblioteca Harry Potter</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Biblioteca Harry Potter</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <p class="descricao">Consulte os livros da saga e toque em um deles para ver os detalhes.</p>
+
+  <ion-button expand="block" color="tertiary" [disabled]="carregando" (click)="buscarLivros()">
+    Buscar Livros
+  </ion-button>
+
+  <div class="status" *ngIf="carregando">
+    <ion-spinner name="crescent" color="tertiary"></ion-spinner>
+    <p>Carregando livros...</p>
+  </div>
+
+  <ion-card class="erro" color="warning" *ngIf="erro && !carregando">
+    <ion-card-content>
+      <p>{{ erro }}</p>
+      <ion-button fill="outline" color="dark" size="small" (click)="buscarLivros()">
+        Tentar novamente
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <app-livro-detalhe *ngIf="livroSelecionado" [livro]="livroSelecionado"></app-livro-detalhe>
+
+  <app-livro-lista
+    *ngIf="!carregando && livros.length > 0"
+    [livros]="livros"
+    [livroSelecionado]="livroSelecionado"
+    (selecionar)="selecionarLivro($event)"
+  ></app-livro-lista>
+</ion-content>
